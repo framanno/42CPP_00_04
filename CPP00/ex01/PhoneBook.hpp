@@ -6,14 +6,14 @@
 class PhoneBook
 {
 private:
-    Contact contacts[8];
-    int count;
-    int next;
+	Contact contacts[8];
+	int count;
+	int next;
 
 public:
-    PhoneBook();
-    bool addContact();
-    bool searchContact() const;
+	PhoneBook();
+	bool addContact();
+	bool searchContact() const;
 };
 
 #endif

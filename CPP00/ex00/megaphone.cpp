@@ -4,14 +4,14 @@
 
 void print_uppercase(std::string s)
 {
-    size_t i = 0;
+	size_t i = 0;
 
-    while (i < s.length())
-    {
-        unsigned char c = s[i];
-        std::cout << (char)std::toupper(c);
-        i++;
-    }
+	while (i < s.length())
+	{
+		unsigned char c = s[i];
+		std::cout << (char)std::toupper(c);
+		i++;
+	}
 }
 
 int	main(int ac, char **av)
