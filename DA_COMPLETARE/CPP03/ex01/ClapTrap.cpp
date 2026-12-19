@@ -1,0 +1,95 @@
+#include "ClapTrap.hpp"
+#include <iostream>
+#include <climits>
+
+ClapTrap::ClapTrap()
+    : _name("Default"), _hitPoints(10), _energyPoints(10), _attackDamage(0)
+{
+    std::cout << "ClapTrap default constructor called for " << _name << '\n';
+}
+
+ClapTrap::ClapTrap(const std::string &name)
+    : _name(name), _hitPoints(10), _energyPoints(10), _attackDamage(0)
+{
+    std::cout << "ClapTrap constructor called for " << _name << '\n';
+}
+
+ClapTrap::ClapTrap(const ClapTrap &other)
+    : _name(other._name),
+      _hitPoints(other._hitPoints),
+      _energyPoints(other._energyPoints),
+      _attackDamage(other._attackDamage)
+{
+    std::cout << "ClapTrap copy constructor called for " << _name << '\n';
+}
+
+ClapTrap &ClapTrap::operator=(const ClapTrap &other)
+{
+    std::cout << "ClapTrap copy assignment operator called for " << other._name << '\n';
+    if (this != &other)
+    {
+        _name = other._name;
+        _hitPoints = other._hitPoints;
+        _energyPoints = other._energyPoints;
+        _attackDamage = other._attackDamage;
+    }
+    return *this;
+}
+
+ClapTrap::~ClapTrap()
+{
+    std::cout << "ClapTrap destructor called for " << _name << '\n';
+}
+
+void ClapTrap::attack(const std::string &target)
+{
+    if (_hitPoints == 0)
+    {
+        std::cout << "ClapTrap " << _name << " cannot attack because it has no hit points left.\n";
+        return;
+    }
+    if (_energyPoints == 0)
+    {
+        std::cout << "ClapTrap " << _name << " cannot attack because it has no energy points left.\n";
+        return;
+    }
+    _energyPoints--;
+    std::cout << "ClapTrap " << _name << " attacks " << target
+              << ", causing " << _attackDamage << " points of damage!\n";
+}
+
+void ClapTrap::takeDamage(unsigned int amount)
+{
+    if (_hitPoints == 0)
+    {
+        std::cout << "ClapTrap " << _name << " is already out of hit points.\n";
+        return;
+    }
+    if (amount >= _hitPoints)
+        _hitPoints = 0;
+    else
+        _hitPoints -= amount;
+    std::cout << "ClapTrap " << _name << " takes " << amount
+              << " points of damage! (HP left: " << _hitPoints << ")\n";
+}
+
+void ClapTrap::beRepaired(unsigned int amount)
+{
+    if (_hitPoints == 0)
+    {
+        std::cout << "ClapTrap " << _name << " cannot repair itself because it has no hit points left.\n";
+        return;
+    }
+    if (_energyPoints == 0)
+    {
+        std::cout << "ClapTrap " << _name << " cannot repair itself because it has no energy points left.\n";
+        return;
+    }
+    _energyPoints--;
+    if (amount > UINT_MAX - _hitPoints)
+        _hitPoints = UINT_MAX;
+    else
+        _hitPoints += amount;
+    std::cout << "ClapTrap " << _name << " repairs itself for " << amount
+              << " hit points! (HP: " << _hitPoints << ", EP left: " << _energyPoints << ")\n";
+}
