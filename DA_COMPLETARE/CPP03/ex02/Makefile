@@ -1,19 +1,27 @@
-NAME		= fragtrap
+NAME = fragtrap
 
-CXX			= c++
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
+CPP = c++
+CPP_FLAGS = -Wall -Werror -Wextra -std=c++98
 
-SRCS		= main.cpp ClapTrap.cpp ScavTrap.cpp FragTrap.cpp
-OBJS		= $(SRCS:.cpp=.o)
-HEADERS		= ClapTrap.hpp ScavTrap.hpp FragTrap.hpp
+SRCS = main.cpp ClapTrap.cpp ScavTrap.cpp FragTrap.cpp
+OBJS = main.o ClapTrap.o ScavTrap.o FragTrap.o
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CPP) $(CPP_FLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+main.o: main.cpp ClapTrap.hpp ScavTrap.hpp FragTrap.hpp
+	$(CPP) $(CPP_FLAGS) -c main.cpp -o main.o
+
+ClapTrap.o: ClapTrap.cpp ClapTrap.hpp
+	$(CPP) $(CPP_FLAGS) -c ClapTrap.cpp -o ClapTrap.o
+
+ScavTrap.o: ScavTrap.cpp ClapTrap.hpp ScavTrap.hpp
+	$(CPP) $(CPP_FLAGS) -c ScavTrap.cpp -o ScavTrap.o
+
+FragTrap.o: FragTrap.cpp ClapTrap.hpp FragTrap.hpp
+	$(CPP) $(CPP_FLAGS) -c FragTrap.cpp -o FragTrap.o
 
 clean:
 	rm -f $(OBJS)

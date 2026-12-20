@@ -4,15 +4,15 @@ CPP = c++
 CPP_FLAGS = -Wall -Werror -Wextra -std=c++98
 
 SRCS = main.cpp
-OBJS = $(SRCS:.cpp=.o)
+OBJS = main.o
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CPP) $(CPP_FLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp
-	$(CPP) $(CPP_FLAGS) -c $< -o $@
+main.o: main.cpp
+	$(CPP) $(CPP_FLAGS) -c main.cpp -o main.o
 
 clean:
 	rm -f $(OBJS)

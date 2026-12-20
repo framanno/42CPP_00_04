@@ -4,17 +4,18 @@ CPP = c++
 CPP_FLAGS = -Wall -Werror -Wextra -std=c++98
 
 SRCS = main.cpp Harl.cpp
-OBJS = $(SRCS:.cpp=.o)
+OBJS = main.o Harl.o
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CPP) $(CPP_FLAGS) $(OBJS) -o $(NAME)
 
-$(OBJS): Harl.hpp
+main.o: main.cpp Harl.hpp
+	$(CPP) $(CPP_FLAGS) -c main.cpp -o main.o
 
-%.o: %.cpp
-	$(CPP) $(CPP_FLAGS) -c $< -o $@
+Harl.o: Harl.cpp Harl.hpp
+	$(CPP) $(CPP_FLAGS) -c Harl.cpp -o Harl.o
 
 clean:
 	rm -f $(OBJS)

@@ -1,20 +1,24 @@
-NAME = zombies
+NAME = zombieHorde
 
 CPP = c++
 CPP_FLAGS = -Wall -Werror -Wextra -std=c++98
 
-SRCS = main.cpp Zombie.cpp newZombie.cpp randomChump.cpp
-OBJS = $(SRCS:.cpp=.o)
+SRCS = main.cpp Zombie.cpp zombieHorde.cpp
+OBJS = main.o Zombie.o zombieHorde.o
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CPP) $(CPP_FLAGS) $(OBJS) -o $(NAME)
 
-$(OBJS): Zombie.hpp
+main.o: main.cpp Zombie.hpp
+	$(CPP) $(CPP_FLAGS) -c main.cpp -o main.o
 
-%.o: %.cpp
-	$(CPP) $(CPP_FLAGS) -c $< -o $@
+Zombie.o: Zombie.cpp Zombie.hpp
+	$(CPP) $(CPP_FLAGS) -c Zombie.cpp -o Zombie.o
+
+zombieHorde.o: zombieHorde.cpp Zombie.hpp
+	$(CPP) $(CPP_FLAGS) -c zombieHorde.cpp -o zombieHorde.o
 
 clean:
 	rm -f $(OBJS)

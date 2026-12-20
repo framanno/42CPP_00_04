@@ -1,31 +1,36 @@
-NAME		= animals
-CXX			= c++
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
+NAME = animals
 
-SRCS		= main.cpp \
-			  Animal.cpp \
-			  Dog.cpp \
-			  Cat.cpp \
-			  Brain.cpp \
-			  WrongAnimal.cpp \
-			  WrongCat.cpp
+CPP = c++
+CPP_FLAGS = -Wall -Werror -Wextra -std=c++98
 
-HEADERS		= Animal.hpp \
-			  Dog.hpp \
-			  Cat.hpp \
-			  Brain.hpp \
-			  WrongAnimal.hpp \
-			  WrongCat.hpp
-
-OBJS		= $(SRCS:.cpp=.o)
+SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp Brain.cpp WrongAnimal.cpp WrongCat.cpp
+OBJS = main.o Animal.o Dog.o Cat.o Brain.o WrongAnimal.o WrongCat.o
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CPP) $(CPP_FLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+main.o: main.cpp Animal.hpp Dog.hpp Cat.hpp Brain.hpp
+	$(CPP) $(CPP_FLAGS) -c main.cpp -o main.o
+
+Animal.o: Animal.cpp Animal.hpp
+	$(CPP) $(CPP_FLAGS) -c Animal.cpp -o Animal.o
+
+Dog.o: Dog.cpp Dog.hpp Animal.hpp Brain.hpp
+	$(CPP) $(CPP_FLAGS) -c Dog.cpp -o Dog.o
+
+Cat.o: Cat.cpp Cat.hpp Animal.hpp Brain.hpp
+	$(CPP) $(CPP_FLAGS) -c Cat.cpp -o Cat.o
+
+Brain.o: Brain.cpp Brain.hpp
+	$(CPP) $(CPP_FLAGS) -c Brain.cpp -o Brain.o
+
+WrongAnimal.o: WrongAnimal.cpp WrongAnimal.hpp
+	$(CPP) $(CPP_FLAGS) -c WrongAnimal.cpp -o WrongAnimal.o
+
+WrongCat.o: WrongCat.cpp WrongCat.hpp WrongAnimal.hpp
+	$(CPP) $(CPP_FLAGS) -c WrongCat.cpp -o WrongCat.o
 
 clean:
 	rm -f $(OBJS)
@@ -33,6 +38,8 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean all
+re:
+	$(MAKE) fclean
+	$(MAKE) all
 
 .PHONY: all clean fclean re

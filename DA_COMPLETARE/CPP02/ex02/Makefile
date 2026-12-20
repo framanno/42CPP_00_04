@@ -1,19 +1,21 @@
 NAME = fixed
 
-CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CPP = c++
+CPP_FLAGS = -Wall -Werror -Wextra -std=c++98
 
 SRCS = main.cpp Fixed.cpp
-OBJS = $(SRCS:.cpp=.o)
-HDRS = Fixed.hpp
+OBJS = main.o Fixed.o
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CPP) $(CPP_FLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp $(HDRS)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+main.o: main.cpp Fixed.hpp
+	$(CPP) $(CPP_FLAGS) -c main.cpp -o main.o
+
+Fixed.o: Fixed.cpp Fixed.hpp
+	$(CPP) $(CPP_FLAGS) -c Fixed.cpp -o Fixed.o
 
 clean:
 	rm -f $(OBJS)
@@ -21,6 +23,8 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean all
+re:
+	$(MAKE) fclean
+	$(MAKE) all
 
 .PHONY: all clean fclean re
