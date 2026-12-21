@@ -1,22 +1,21 @@
 #include "ClapTrap.hpp"
 #include <iostream>
 
-int main()
+int main(void)
 {
-	std::cout << "=== 1. Basic combat and 0 HP edge case ===" << std::endl;
 	{
+		std::cout << "-- Basics and 0 HP --" << std::endl;
 		ClapTrap naruto("Naruto");
-		naruto.attack("Wooden Training Post");
+		naruto.attack("Akatsuki org.");
 		naruto.takeDamage(4);
 		naruto.beRepaired(2);
 		naruto.takeDamage(20);
-		naruto.takeDamage(5);
-		naruto.attack("Wooden Training Post");
+		naruto.attack("Akatsuki org.");
 		naruto.beRepaired(3);
 	}
 
-	std::cout << "\n=== 2. Energy exhaustion (10 EP) ===" << std::endl;
 	{
+		std::cout << "\n-- Energy exhaustion --" << std::endl;
 		ClapTrap sasuke("Sasuke");
 		int i = 0;
 		while (i < 10)
@@ -28,15 +27,17 @@ int main()
 		sasuke.beRepaired(5);
 	}
 
-	std::cout << "\n=== 3. Orthodox Canonical Form (ShadowClone) ===" << std::endl;
 	{
-		ClapTrap defaultClone;
+		std::cout << "\n-- Copy / Assignment --" << std::endl;
 		ClapTrap clone("ShadowClone");
-		clone.takeDamage(3);
+		clone.takeDamage(10);
+
 		ClapTrap copyClone(clone);
-		defaultClone = clone;
 		copyClone.attack("Wooden Training Post");
-		defaultClone.beRepaired(1);
+
+		ClapTrap defaultClone;
+		defaultClone = clone;
+		defaultClone.attack("Wooden Training Post");
 	}
 
 	return 0;

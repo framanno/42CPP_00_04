@@ -1,39 +1,36 @@
-#include "ClapTrap.hpp"
 #include "ScavTrap.hpp"
 #include <iostream>
 
-int main()
+int main(void)
 {
-	std::cout << "=== 1. Construction and destruction chaining ===" << std::endl;
 	{
+		std::cout << "-- Constuct / Destruct --" << std::endl;
 		ScavTrap kakashi("Kakashi");
 	}
 
-	std::cout << "\n=== 2. ClapTrap vs ScavTrap combat and guardGate ===" << std::endl;
 	{
-		ClapTrap naruto("Naruto");
+		std::cout << "\n-- Actions, guardGate, 0 HP --" << std::endl;
 		ScavTrap gaara("Gaara");
-
-		naruto.attack("Wooden Training Post");
-		gaara.attack("Wooden Training Post");
+		gaara.attack("Deidara");
+		gaara.takeDamage(30);
+		gaara.beRepaired(10);
 		gaara.guardGate();
-		gaara.takeDamage(90);
-		gaara.beRepaired(5);
-		gaara.takeDamage(50);
-		gaara.takeDamage(10);
-		gaara.attack("Wooden Training Post");
+		gaara.takeDamage(100);
+		gaara.attack("Deidara");
 		gaara.beRepaired(10);
 	}
 
-	std::cout << "\n=== 3. Orthodox Canonical Form (ShadowClone) ===" << std::endl;
 	{
-		ScavTrap defaultClone;
+		std::cout << "\n-- Copy / Assignment --" << std::endl;
 		ScavTrap clone("ShadowClone");
-		clone.takeDamage(30);
+		clone.takeDamage(100);
+
 		ScavTrap copyClone(clone);
+		copyClone.attack("Wooden Training Post");
+
+		ScavTrap defaultClone;
 		defaultClone = clone;
-		copyClone.attack("Giant Rock");
-		defaultClone.beRepaired(10);
+		defaultClone.attack("Wooden Training Post");
 	}
 
 	return 0;

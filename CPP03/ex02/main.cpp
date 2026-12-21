@@ -3,15 +3,14 @@
 #include "FragTrap.hpp"
 #include <iostream>
 
-int main()
+int main(void)
 {
-	std::cout << "=== 1. FragTrap construction and destruction chaining ===" << std::endl;
 	{
+		std::cout << "-- Construction / Destruction --" << std::endl;
 		FragTrap jiraiya("Jiraiya");
 	}
-
-	std::cout << "\n=== 2. ClapTrap vs ScavTrap vs FragTrap ===" << std::endl;
 	{
+		std::cout << "\n-- ClapTrap vs ScavTrap vs FragTrap --" << std::endl;
 		ClapTrap naruto("Naruto");
 		ScavTrap gaara("Gaara");
 		FragTrap lee("RockLee");
@@ -29,18 +28,17 @@ int main()
 		lee.attack("Giant Rock");
 		lee.beRepaired(10);
 	}
-
-	std::cout << "\n=== 3. FragTrap Orthodox Canonical Form (ShadowClone) ===" << std::endl;
 	{
-		FragTrap defaultClone;
+		std::cout << "\n-- Copy / Assignment --" << std::endl;
 		FragTrap clone("ShadowClone");
-		clone.takeDamage(40);
-		FragTrap copyClone(clone);
-		defaultClone = clone;
-		copyClone.attack("Giant Rock");
-		defaultClone.beRepaired(20);
-		defaultClone.highFivesGuys();
-	}
+		clone.takeDamage(100);
 
+		FragTrap copyClone(clone);
+		copyClone.attack("Giant Rock");
+
+		FragTrap defaultClone;
+		defaultClone = clone;
+		defaultClone.attack("Giant Rock");
+	}
 	return 0;
 }

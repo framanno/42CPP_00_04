@@ -2,23 +2,17 @@
 #include <iostream>
 #include <climits>
 
-ClapTrap::ClapTrap()
-    : _name("Default"), _hitPoints(10), _energyPoints(10), _attackDamage(0)
+ClapTrap::ClapTrap() : _name("Default"), _hitPoints(10), _energyPoints(10), _attackDamage(0)
 {
     std::cout << "ClapTrap default constructor called for " << _name << '\n';
 }
 
-ClapTrap::ClapTrap(const std::string &name)
-    : _name(name), _hitPoints(10), _energyPoints(10), _attackDamage(0)
+ClapTrap::ClapTrap(const std::string &name) : _name(name), _hitPoints(10), _energyPoints(10), _attackDamage(0)
 {
     std::cout << "ClapTrap constructor called for " << _name << '\n';
 }
 
-ClapTrap::ClapTrap(const ClapTrap &other)
-    : _name(other._name),
-      _hitPoints(other._hitPoints),
-      _energyPoints(other._energyPoints),
-      _attackDamage(other._attackDamage)
+ClapTrap::ClapTrap(const ClapTrap &other) : _name(other._name), _hitPoints(other._hitPoints), _energyPoints(other._energyPoints), _attackDamage(other._attackDamage)
 {
     std::cout << "ClapTrap copy constructor called for " << _name << '\n';
 }
