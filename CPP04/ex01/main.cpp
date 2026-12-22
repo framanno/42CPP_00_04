@@ -5,88 +5,84 @@
 
 int main()
 {
-	std::cout << "=== 1. SUBJECT BASIC LEAK TEST ===" << std::endl;
 	{
-		const Animal *j = new Dog();
-		const Animal *i = new Cat();
+		const Animal* j = new Dog();
+		const Animal* i = new Cat();
 
 		delete j;
 		delete i;
 	}
-
-	std::cout << "\n=== 2. POLYMORPHIC ANIMAL ARRAY TEST ===" << std::endl;
+	std::cout << "\n" << std::endl;
 	{
 		const int size = 4;
-		Animal *animals[size];
-		int index = 0;
+		Animal* animals[size];
+		int i = 0;
 
-		while (index < size)
+		while (i < size)
 		{
-			if (index < size / 2)
-				animals[index] = new Dog();
+			if (i < size / 2)
+				animals[i] = new Dog();
 			else
-				animals[index] = new Cat();
-			index++;
+				animals[i] = new Cat();
+			i++;
 		}
-
-		index = 0;
-		while (index < size)
+		i = 0;
+		while (i < size)
 		{
-			std::cout << "animals[" << index << "] (" << animals[index]->getType() << "): ";
-			animals[index]->makeSound();
-			index++;
+			std::cout << "animals[" << i << "] (" << animals[i]->getType() << "): ";
+			animals[i]->makeSound();
+			i++;
 		}
-
-		index = 0;
-		while (index < size)
+		i = 0;
+		while (i < size)
 		{
-			delete animals[index];
-			index++;
+			delete animals[i];
+			i++;
 		}
 	}
-
-	std::cout << "\n=== 3. DEEP COPY CONSTRUCTOR TEST ===" << std::endl;
+	std::cout << "\n" << std::endl;
 	{
-		Dog snoopy;
-		snoopy.setIdea(0, "Write a novel on the doghouse");
+		Dog dog;
+		dog.setIdea(0, "Original dog idea");
 		{
-			Dog snoopyCopy(snoopy);
-			std::cout << "snoopyCopy idea[0]: " << snoopyCopy.getIdea(0) << std::endl;
-			snoopyCopy.setIdea(0, "Fight the Red Baron");
-			std::cout << "snoopyCopy modified idea[0]: " << snoopyCopy.getIdea(0) << std::endl;
-			std::cout << "snoopy idea[0] inside scope: " << snoopy.getIdea(0) << std::endl;
+			Dog copyDog = dog;
+			copyDog.setIdea(0, "Modified dog idea");
+			std::cout << "copyDog idea[0]: " << copyDog.getIdea(0) << std::endl;
+			std::cout << "dog idea[0]: " << dog.getIdea(0) << std::endl;
 		}
-		std::cout << "snoopy idea[0] after snoopyCopy destroyed: " << snoopy.getIdea(0) << std::endl;
-
-		Cat garfield;
-		garfield.setIdea(0, "Eat lasagna");
-		{
-			Cat garfieldCopy(garfield);
-			std::cout << "garfieldCopy idea[0]: " << garfieldCopy.getIdea(0) << std::endl;
-			garfieldCopy.setIdea(0, "Hate Mondays");
-			std::cout << "garfieldCopy modified idea[0]: " << garfieldCopy.getIdea(0) << std::endl;
-			std::cout << "garfield idea[0] inside scope: " << garfield.getIdea(0) << std::endl;
-		}
-		std::cout << "garfield idea[0] after garfieldCopy destroyed: " << garfield.getIdea(0) << std::endl;
+		std::cout << "dog idea[0] after scope: " << dog.getIdea(0) << std::endl;
 	}
-
-	std::cout << "\n=== 4. DEEP COPY ASSIGNMENT TEST ===" << std::endl;
+	std::cout << "\n" << std::endl;
 	{
-		Dog dog1;
-		Dog dog2;
-		dog1.setIdea(0, "Bark at the mailman");
-		dog2 = dog1;
-		dog1.setIdea(0, "Eat dinner");
-		std::cout << "dog1 idea[0]: " << dog1.getIdea(0) << std::endl;
-		std::cout << "dog2 idea[0]: " << dog2.getIdea(0) << std::endl;
-
-		Cat cat1;
-		Cat cat2;
-		cat1.setIdea(0, "Chase a laser");
-		cat2 = cat1;
-		cat1.setIdea(0, "Take a nap");
-		std::cout << "cat1 idea[0]: " << cat1.getIdea(0) << std::endl;
-		std::cout << "cat2 idea[0]: " << cat2.getIdea(0) << std::endl;
+		Dog dog;
+		dog.setIdea(0, "Original dog idea");
+		Dog assignedDog;
+		assignedDog = dog;
+		dog.setIdea(0, "Changed dog idea");
+		std::cout << "dog idea[0]: " << dog.getIdea(0) << std::endl;
+		std::cout << "assignedDog idea[0]: " << assignedDog.getIdea(0) << std::endl;
+	}
+	std::cout << "\n" << std::endl;
+	{
+		Cat cat;
+		cat.setIdea(0, "Original cat idea");
+		{
+			Cat copyCat = cat;
+			copyCat.setIdea(0, "Modified cat idea");
+			std::cout << "copyCat idea[0]: " << copyCat.getIdea(0) << std::endl;
+			std::cout << "cat idea[0]: " << cat.getIdea(0) << std::endl;
+		}
+		std::cout << "cat idea[0] after scope: " << cat.getIdea(0) << std::endl;
+	}
+	std::cout << "\n" << std::endl;
+	{
+		Cat cat;
+		cat.setIdea(0, "Original cat idea");
+		Cat assignedCat;
+		assignedCat = cat;
+		cat.setIdea(0, "Changed cat idea");
+		std::cout << "cat idea[0]: " << cat.getIdea(0) << std::endl;
+		std::cout << "assignedCat idea[0]: " << assignedCat.getIdea(0) << std::endl;
 	}
 
 	return 0;

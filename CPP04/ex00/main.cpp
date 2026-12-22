@@ -7,16 +7,13 @@
 
 int main()
 {
-	std::cout << "=== 1. SUBJECT POLYMORPHISM TEST ===" << std::endl;
 	{
-		const Animal *meta = new Animal();
-		const Animal *j = new Dog();
-		const Animal *i = new Cat();
+		const Animal* meta = new Animal();
+		const Animal* j = new Dog();
+		const Animal* i = new Cat();
 
-		std::cout << "meta type: " << meta->getType() << std::endl;
-		std::cout << "j type: " << j->getType() << std::endl;
-		std::cout << "i type: " << i->getType() << std::endl;
-
+		std::cout << j->getType() << " " << std::endl;
+		std::cout << i->getType() << " " << std::endl;
 		i->makeSound();
 		j->makeSound();
 		meta->makeSound();
@@ -25,32 +22,42 @@ int main()
 		delete j;
 		delete i;
 	}
-
-	std::cout << "\n=== 2. WRONG ANIMAL & WRONG CAT TEST ===" << std::endl;
+	std::cout << "\n" << std::endl;
 	{
-		const WrongAnimal *wrongMeta = new WrongAnimal();
-		WrongCat wrongCat;
-		const WrongAnimal *wrongPtr = &wrongCat;
+		const WrongAnimal* wrongAnimal = new WrongAnimal();
+		const WrongCat* wrongCat = new WrongCat();
+		const WrongAnimal* wrongPtr = wrongCat;
 
-		std::cout << "wrongMeta type: " << wrongMeta->getType() << std::endl;
-		std::cout << "wrongPtr type: " << wrongPtr->getType() << std::endl;
+		std::cout << wrongAnimal->getType() << std::endl;
+		std::cout << wrongCat->getType() << std::endl;
+		std::cout << wrongPtr->getType() << std::endl;
 
-		wrongMeta->makeSound();
+		wrongAnimal->makeSound();
+		wrongCat->makeSound();
 		wrongPtr->makeSound();
-		wrongCat.makeSound();
 
-		delete wrongMeta;
+		delete wrongAnimal;
+		delete wrongCat;
 	}
-
-	std::cout << "\n=== 3. ORTHODOX CANONICAL FORM TEST ===" << std::endl;
+	std::cout << "\n" << std::endl;
 	{
-		Dog originalDog;
-		Dog copyDog(originalDog);
+		Dog dog;
+		Dog copyDog(dog);
 		Dog assignedDog;
+		assignedDog = dog;
 
-		assignedDog = originalDog;
-		std::cout << "copyDog type: " << copyDog.getType() << std::endl;
-		std::cout << "assignedDog type: " << assignedDog.getType() << std::endl;
+		std::cout << "copyDog: TYPE = " << copyDog.getType() << std::endl;
+		std::cout << "assignedDog: TYPE = " << assignedDog.getType() << std::endl;
+	}
+	std::cout << "\n" << std::endl;
+	{
+		Cat cat;
+		Cat copyCat(cat);
+		Cat assignedCat;
+		assignedCat = cat;
+
+		std::cout << "copyCat: TYPE = " << copyCat.getType() << std::endl;
+		std::cout << "assignedCat: TYPE = " << assignedCat.getType() << std::endl;
 	}
 
 	return 0;
