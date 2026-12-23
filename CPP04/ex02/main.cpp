@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fmanno <fmanno@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 12:18:08 by fmanno            #+#    #+#             */
+/*   Updated: 2026/12/23 12:18:10 by fmanno           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "Animal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
@@ -5,83 +17,62 @@
 
 int main()
 {
+	std::cout << "=== 1. ABSTRACT CLASS & POLYMORPHISM TEST ===" << std::endl;
 	{
-		const Animal* j = new Dog();
-		const Animal* i = new Cat();
+		const Animal *j = new Dog();
+		const Animal *i = new Cat();
 
-		std::cout << j->getType() << std::endl;
-		std::cout << i->getType() << std::endl;
+		std::cout << "j type: " << j->getType() << std::endl;
+		std::cout << "i type: " << i->getType() << std::endl;
 		j->makeSound();
 		i->makeSound();
 
 		delete j;
 		delete i;
 	}
-	std::cout << "\n" << std::endl;
+
+	std::cout << "\n=== 2. POLYMORPHIC ANIMAL ARRAY TEST ===" << std::endl;
 	{
 		const int size = 4;
-		Animal* animals[size];
-		int i = 0;
+		Animal *animals[size];
+		int index = 0;
 
-		while (i < size)
+		while (index < size)
 		{
-			if (i < size / 2)
-				animals[i] = new Dog();
+			if (index < size / 2)
+				animals[index] = new Dog();
 			else
-				animals[i] = new Cat();
-			i++;
+				animals[index] = new Cat();
+			index++;
 		}
-		i = 0;
-		while (i < size)
+
+		index = 0;
+		while (index < size)
 		{
-			std::cout << "animals[" << i << "] (" << animals[i]->getType() << "): ";
-			animals[i]->makeSound();
-			i++;
+			std::cout << "animals[" << index << "] (" << animals[index]->getType() << "): ";
+			animals[index]->makeSound();
+			index++;
 		}
-		i = 0;
-		while (i < size)
+
+		index = 0;
+		while (index < size)
 		{
-			delete animals[i];
-			i++;
+			delete animals[index];
+			index++;
 		}
 	}
-	std::cout << "\n" << std::endl;
-	{
-		Dog dog;
-		dog.setIdea(0, "Original dog idea");
-		{
-			Dog copyDog = dog;
-			copyDog.setIdea(0, "Modified dog idea");
-			std::cout << "copyDog idea[0]: " << copyDog.getIdea(0) << std::endl;
-			std::cout << "dog idea[0]: " << dog.getIdea(0) << std::endl;
-		}
-		std::cout << "dog idea[0] after scope: " << dog.getIdea(0) << std::endl;
 
-		std::cout << std::endl;
-		Dog assignedDog;
-		assignedDog = dog;
-		dog.setIdea(0, "Changed dog idea");
-		std::cout << "dog idea[0]: " << dog.getIdea(0) << std::endl;
-		std::cout << "assignedDog idea[0]: " << assignedDog.getIdea(0) << std::endl;
-	}
-	std::cout << "\n" << std::endl;
+	std::cout << "\n=== 3. DEEP COPY TEST ===" << std::endl;
 	{
-		Cat cat;
-		cat.setIdea(0, "Original cat idea");
+		Dog snoopy;
+		snoopy.setIdea(0, "Write a novel on the doghouse");
 		{
-			Cat copyCat = cat;
-			copyCat.setIdea(0, "Modified cat idea");
-			std::cout << "copyCat idea[0]: " << copyCat.getIdea(0) << std::endl;
-			std::cout << "cat idea[0]: " << cat.getIdea(0) << std::endl;
+			Dog snoopyCopy(snoopy);
+			snoopyCopy.setIdea(0, "Fight the Red Baron");
+			std::cout << "snoopyCopy idea[0]: " << snoopyCopy.getIdea(0) << std::endl;
+			std::cout << "snoopy idea[0]: " << snoopy.getIdea(0) << std::endl;
 		}
-		std::cout << "cat idea[0] after scope: " << cat.getIdea(0) << std::endl;
-
-		std::cout << std::endl;
-		Cat assignedCat;
-		assignedCat = cat;
-		cat.setIdea(0, "Changed cat idea");
-		std::cout << "cat idea[0]: " << cat.getIdea(0) << std::endl;
-		std::cout << "assignedCat idea[0]: " << assignedCat.getIdea(0) << std::endl;
+		std::cout << "snoopy idea[0] after scope: " << snoopy.getIdea(0) << std::endl;
 	}
 
 	return 0;
